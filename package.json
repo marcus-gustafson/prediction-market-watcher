@@ -1,0 +1,16 @@
+{
+  "name": "prediction-market-watcher",
+  "version": "0.1.0",
+  "description": "Real-time dashboard for Polymarket, Kalshi, and BTC/ETH spot prices with arbitrage scanning.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "check": "node --check server.mjs && node --check public/app.js && node --check public/rate-limits.js"
+  }
+}

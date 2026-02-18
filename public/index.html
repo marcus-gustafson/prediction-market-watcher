@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction Market Watcher</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <main class="app-shell">
+      <header class="panel hero">
+        <div>
+          <h1>Prediction Market Watcher</h1>
+          <p>Live pricing from Polymarket, Kalshi, plus BTC/ETH spot for fast market context.</p>
+          <a class="dashboard-link" href="/rate-limits.html">Open Rate Limit Dashboard</a>
+        </div>
+        <div class="connection-card">
+          <div class="connection-row">
+            <span class="signal-dot" id="signal-dot"></span>
+            <span id="connection-state">Connecting</span>
+          </div>
+          <div class="meta-line" id="market-counts">Loading market counts...</div>
+          <div class="meta-line" id="source-updates">Waiting for first update...</div>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Crypto Spot (Binance)</h2>
+          <p>5-minute change is computed locally from live snapshots.</p>
+        </div>
+        <div id="spot-cards" class="spot-grid"></div>
+      </section>
+
+      <section class="panel filters-panel">
+        <div class="panel-title">
+          <h2>Market Filters</h2>
+        </div>
+        <div class="filters">
+          <label>
+            Search
+            <input id="search-input" type="search" placeholder="Search title/category..." />
+          </label>
+          <label>
+            Category
+            <select id="category-select">
+              <option value="">All categories</option>
+            </select>
+          </label>
+          <label>
+            Close From
+            <input id="close-from-input" type="datetime-local" />
+          </label>
+          <label>
+            Close To
+            <input id="close-to-input" type="datetime-local" />
+          </label>
+          <label>
+            Min Volume
+            <select id="min-volume-select">
+              <option value="">Any volume</option>
+              <option value="100">100+</option>
+              <option value="1000">1k+</option>
+              <option value="10000">10k+</option>
+              <option value="100000">100k+</option>
+            </select>
+          </label>
+          <label>
+            Sort By
+            <select id="sort-by-select">
+              <option value="smart">Smart</option>
+              <option value="close_time">Close time</option>
+              <option value="volume">Volume</option>
+              <option value="change_5m">5m change</option>
+              <option value="yes_price">Yes price</option>
+              <option value="title">Title</option>
+            </select>
+          </label>
+          <label>
+            Sort Order
+            <select id="sort-order-select">
+              <option value="desc">Descending</option>
+              <option value="asc">Ascending</option>
+            </select>
+          </label>
+          <label class="checkbox">
+            <input id="venue-polymarket" type="checkbox" checked />
+            Polymarket
+          </label>
+          <label class="checkbox">
+            <input id="venue-kalshi" type="checkbox" checked />
+            Kalshi
+          </label>
+          <label class="checkbox">
+            <input id="crypto-only" type="checkbox" />
+            Crypto only
+          </label>
+          <label class="checkbox">
+            <input id="binary-only" type="checkbox" />
+            Binary only
+          </label>
+          <label class="checkbox">
+            <input id="upcoming-only" type="checkbox" />
+            Upcoming only
+          </label>
+          <button id="reset-filters" type="button" class="filter-reset">Reset filters</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Potential Cross-Venue Arbitrage</h2>
+          <p>Heuristic matching only. Verify market semantics and fees before acting.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Polymarket</th>
+                <th>Kalshi</th>
+                <th>Poly Yes</th>
+                <th>Kalshi Yes</th>
+                <th>Edge</th>
+                <th>Similarity</th>
+                <th>Suggested Pair</th>
+              </tr>
+            </thead>
+            <tbody id="arb-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>All Markets</h2>
+          <p>Includes sports, politics, tech, and other categories from both venues.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Venue</th>
+                <th>Market</th>
+                <th>Category</th>
+                <th>Yes</th>
+                <th>No</th>
+                <th>5m Change</th>
+                <th>Volume</th>
+                <th>Close</th>
+              </tr>
+            </thead>
+            <tbody id="all-market-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

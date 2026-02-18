@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rate Limit Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <main class="app-shell">
+      <header class="panel hero">
+        <div>
+          <h1>Rate Limit Dashboard</h1>
+          <p>Live request, status, and backoff diagnostics for all upstream APIs.</p>
+          <a class="dashboard-link" href="/">Back to Market Dashboard</a>
+        </div>
+        <div class="connection-card">
+          <div class="connection-row">
+            <span class="signal-dot" id="signal-dot"></span>
+            <span id="connection-state">Loading</span>
+          </div>
+          <div class="meta-line" id="refresh-meta">Waiting for first response...</div>
+          <div class="meta-line" id="error-meta"></div>
+        </div>
+      </header>
+
+      <section class="panel rate-summary-grid" id="summary-grid">
+        <article class="summary-card">
+          <h2>Kalshi Backoff</h2>
+          <div class="summary-value" id="kalshi-backoff">--</div>
+          <div class="summary-meta" id="kalshi-backoff-until">--</div>
+        </article>
+        <article class="summary-card">
+          <h2>Total 429s</h2>
+          <div class="summary-value" id="total-429">--</div>
+          <div class="summary-meta">Across all tracked sources</div>
+        </article>
+        <article class="summary-card">
+          <h2>Tracked Sources</h2>
+          <div class="summary-value" id="source-count">--</div>
+          <div class="summary-meta">Polled every 2 seconds</div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Runtime Config</h2>
+        </div>
+        <div class="config-line" id="config-line">--</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Source Diagnostics</h2>
+          <p>Includes per-source request volume, HTTP status counts, and latest failure details.</p>
+        </div>
+        <div class="table-wrap rate-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Requests</th>
+                <th>Success</th>
+                <th>Failures</th>
+                <th>429s</th>
+                <th>Status Counts</th>
+                <th>Last Request</th>
+                <th>Last Success</th>
+                <th>Last Failure</th>
+                <th>Last Error</th>
+              </tr>
+            </thead>
+            <tbody id="rate-limit-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/rate-limits.js"></script>
+  </body>
+</html>
